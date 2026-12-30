@@ -6,6 +6,7 @@
 #include "MagicWorldInventoryComponent.h"
 #include "MagicWorldCombatComponent.h"
 #include "MagicWorldSurvivalComponent.h"
+#include "MagicWorldCraftingComponent.h"
 #include "MagicWorldCharacter.generated.h"
 
 class UCameraComponent;
@@ -21,40 +22,33 @@ public:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
     TObjectPtr<UMagicWorldAttributeComponent> Attributes;
-
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
     TObjectPtr<UMagicWorldInventoryComponent> Inventory;
-
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
     TObjectPtr<UMagicWorldCombatComponent> Combat;
-
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
     TObjectPtr<UMagicWorldSurvivalComponent> Survival;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
+    TObjectPtr<UMagicWorldCraftingComponent> Crafting;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
-
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Camera")
     TObjectPtr<UCameraComponent> FollowCamera;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="MAGIC WORLD|Movement")
     float WalkSpeed = 300.0f;
-
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="MAGIC WORLD|Movement")
     float SprintSpeed = 600.0f;
-
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Dodge")
     float DodgeStrength = 850.0f;
-
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Dodge")
     float DodgeStaminaCost = 20.0f;
-
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Dodge")
     float DodgeCooldown = 0.8f;
 
 protected:
     virtual void BeginPlay() override;
-
     void MoveForward(float Value);
     void MoveRight(float Value);
     void Turn(float Value);
