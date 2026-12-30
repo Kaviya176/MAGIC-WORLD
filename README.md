@@ -18,6 +18,7 @@ Development is happening on `ue5-foundation`. The `main` branch is kept separate
 - Melee combat component with light/heavy attacks, stamina costs, cooldowns and forward sphere-overlap hit detection.
 - Optional attack montage properties and an attack-started event for future Animation Blueprint integration.
 - Dodge movement with stamina cost and cooldown.
+- Stamina-based sprinting: sprint drains stamina, running out automatically ends the sprint, and stamina regenerates while not sprinting or blocking. Update interval and rates are configurable.
 - Hunger and thirst component with gradual depletion, food/water restore functions and damage when either reaches zero.
 - Enemy character foundation with periodic player detection, navigation-based chasing and close-range attacks.
 - Default game mode and player pawn selection.
