@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "MagicWorldAttributeComponent.h"
+#include "MagicWorldInventoryComponent.h"
 #include "MagicWorldCharacter.generated.h"
 
 UCLASS()
@@ -11,6 +13,12 @@ class MAGICWORLD_API AMagicWorldCharacter : public ACharacter
 
 public:
     AMagicWorldCharacter();
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
+    TObjectPtr<UMagicWorldAttributeComponent> Attributes;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
+    TObjectPtr<UMagicWorldInventoryComponent> Inventory;
 
 protected:
     virtual void BeginPlay() override;
