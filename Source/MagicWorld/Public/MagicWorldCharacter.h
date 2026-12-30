@@ -39,6 +39,15 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="MAGIC WORLD|Movement")
     float SprintSpeed = 600.0f;
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Dodge")
+    float DodgeStrength = 850.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Dodge")
+    float DodgeStaminaCost = 20.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Dodge")
+    float DodgeCooldown = 0.8f;
+
 protected:
     virtual void BeginPlay() override;
 
@@ -50,6 +59,13 @@ protected:
     void StopSprint();
     void StartLightAttack();
     void StartHeavyAttack();
+    void StartBlock();
+    void StopBlock();
+    void Dodge();
+
+    bool bDodgeOnCooldown = false;
+    FTimerHandle DodgeCooldownTimer;
+    void FinishDodgeCooldown();
 
 public:
     virtual void Tick(float DeltaTime) override;
