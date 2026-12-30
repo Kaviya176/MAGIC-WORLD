@@ -13,13 +13,23 @@ Development is happening on `ue5-foundation`. The `main` branch is kept separate
 - Walk, sprint, jump and basic mouse-look input bindings.
 - Character attribute component: health, mana and stamina.
 - Basic inventory component with stack add/remove/count operations.
+- Melee combat component with light/heavy attacks, stamina costs, cooldowns and forward sphere-overlap hit detection against actors with the MAGIC WORLD attribute component.
+- Optional light/heavy attack montage properties and an attack-started event for future Animation Blueprint integration.
 - Default game mode and player pawn selection.
 - Procedural forest environment actor using hierarchical instanced meshes.
 - Runtime forest generation with a clear spawn area, trees, understory, rocks, grass and sparse crystal landmarks.
 
+## Current combat controls
+
+- Left Mouse Button: light attack (20 base damage, 12 stamina).
+- Right Mouse Button: heavy attack (45 base damage, 28 stamina).
+- Attacks have separate cooldowns and only damage actors that have a `UMagicWorldAttributeComponent` and are detected in the forward hit area.
+
+The attack montage properties are empty by default. Actual swing animations require imported animation assets and an assigned montage. This code does not create character art or animation assets by itself.
+
 ## Important prototype limitations
 
-The forest generator currently uses Unreal Engine basic primitive meshes as placeholder geometry. It is a procedural layout foundation, not final AAA foliage, landscape art, materials, water, lighting, sound or a finished level. A real character skeletal mesh, animation assets, mobile touch UI, combat and survival gameplay still need to be added.
+The forest generator currently uses Unreal Engine basic primitive meshes as placeholder geometry. It is a procedural layout foundation, not final AAA foliage, landscape art, materials, water, lighting, sound or a finished level. A real character skeletal mesh, animation assets, mobile touch UI, enemy actors/AI and survival gameplay still need to be added.
 
 The project has not yet been compiled or run in Unreal Engine. Do not treat the source additions as tested until a UE 5.4+ build succeeds.
 
@@ -31,6 +41,8 @@ Default keyboard mappings are in `Config/DefaultInput.ini`:
 - Mouse: camera look
 - Space: jump
 - Left Shift: sprint
+- Left Mouse Button: light attack
+- Right Mouse Button: heavy attack
 
 ## Build
 
