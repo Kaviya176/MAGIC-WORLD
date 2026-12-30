@@ -13,6 +13,7 @@ AMagicWorldCharacter::AMagicWorldCharacter()
 
     Attributes = CreateDefaultSubobject<UMagicWorldAttributeComponent>(TEXT("Attributes"));
     Inventory = CreateDefaultSubobject<UMagicWorldInventoryComponent>(TEXT("Inventory"));
+    Combat = CreateDefaultSubobject<UMagicWorldCombatComponent>(TEXT("Combat"));
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -87,6 +88,22 @@ void AMagicWorldCharacter::StopSprint()
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
 }
 
+void AMagicWorldCharacter::StartLightAttack()
+{
+    if (Combat)
+    {
+        Combat->PerformLightAttack();
+    }
+}
+
+void AMagicWorldCharacter::StartHeavyAttack()
+{
+    if (Combat)
+    {
+        Combat->PerformHeavyAttack();
+    }
+}
+
 void AMagicWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -102,4 +119,6 @@ void AMagicWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &ACharacter::StopJumping);
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Pressed, this, &AMagicWorldCharacter::StartSprint);
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Released, this, &AMagicWorldCharacter::StopSprint);
+    PlayerInputComponent->BindAction(TEXT("LightAttack"), IE_Pressed, this, &AMagicWorldCharacter::StartLightAttack);
+    PlayerInputComponent->BindAction(TEXT("HeavyAttack"), IE_Pressed, this, &AMagicWorldCharacter::StartHeavyAttack);
 }
