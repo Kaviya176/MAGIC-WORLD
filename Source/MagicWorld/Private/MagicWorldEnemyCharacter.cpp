@@ -94,10 +94,7 @@ void AMagicWorldEnemyCharacter::TryAttack(AActor* Target)
     bCanAttack = false;
     TargetAttributes->ApplyDamage(AttackDamage);
     GetWorldTimerManager().SetTimer(
-        ThinkTimer, this, &AMagicWorldEnemyCharacter::UpdateEnemyAI, 0.35f, true);
-    FTimerHandle LocalAttackTimer;
-    GetWorldTimerManager().SetTimer(
-        LocalAttackTimer, this, &AMagicWorldEnemyCharacter::ResetAttack,
+        AttackTimer, this, &AMagicWorldEnemyCharacter::ResetAttack,
         FMath::Max(0.2f, AttackInterval), false);
 }
 
