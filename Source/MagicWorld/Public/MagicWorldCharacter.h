@@ -7,6 +7,7 @@
 #include "MagicWorldCombatComponent.h"
 #include "MagicWorldSurvivalComponent.h"
 #include "MagicWorldCraftingComponent.h"
+#include "MagicWorldEquipmentComponent.h"
 #include "MagicWorldCharacter.generated.h"
 
 class UCameraComponent;
@@ -30,6 +31,9 @@ public:
     TObjectPtr<UMagicWorldSurvivalComponent> Survival;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
     TObjectPtr<UMagicWorldCraftingComponent> Crafting;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
+    TObjectPtr<UMagicWorldEquipmentComponent> Equipment;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
