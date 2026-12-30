@@ -4,6 +4,7 @@
 #include "GameFramework/Character.h"
 #include "MagicWorldAttributeComponent.h"
 #include "MagicWorldInventoryComponent.h"
+#include "MagicWorldCombatComponent.h"
 #include "MagicWorldCharacter.generated.h"
 
 class UCameraComponent;
@@ -22,6 +23,9 @@ public:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
     TObjectPtr<UMagicWorldInventoryComponent> Inventory;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
+    TObjectPtr<UMagicWorldCombatComponent> Combat;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -44,6 +48,8 @@ protected:
     void LookUp(float Value);
     void StartSprint();
     void StopSprint();
+    void StartLightAttack();
+    void StartHeavyAttack();
 
 public:
     virtual void Tick(float DeltaTime) override;
