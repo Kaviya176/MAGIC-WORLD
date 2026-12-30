@@ -1,9 +1,7 @@
 #include "MagicWorldCharacter.h"
 
 #include "Camera/CameraComponent.h"
-#include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/InputComponent.h"
 #include "TimerManager.h"
@@ -15,6 +13,7 @@ AMagicWorldCharacter::AMagicWorldCharacter()
     Inventory = CreateDefaultSubobject<UMagicWorldInventoryComponent>(TEXT("Inventory"));
     Combat = CreateDefaultSubobject<UMagicWorldCombatComponent>(TEXT("Combat"));
     Survival = CreateDefaultSubobject<UMagicWorldSurvivalComponent>(TEXT("Survival"));
+    Crafting = CreateDefaultSubobject<UMagicWorldCraftingComponent>(TEXT("Crafting"));
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -44,11 +43,7 @@ void AMagicWorldCharacter::BeginPlay()
     Super::BeginPlay();
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
 }
-
-void AMagicWorldCharacter::Tick(float DeltaTime)
-{
-    Super::Tick(DeltaTime);
-}
+void AMagicWorldCharacter::Tick(float DeltaTime) { Super::Tick(DeltaTime); }
 
 void AMagicWorldCharacter::MoveForward(float Value)
 {
@@ -58,7 +53,6 @@ void AMagicWorldCharacter::MoveForward(float Value)
         AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X), Value);
     }
 }
-
 void AMagicWorldCharacter::MoveRight(float Value)
 {
     if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER)
@@ -67,56 +61,32 @@ void AMagicWorldCharacter::MoveRight(float Value)
         AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), Value);
     }
 }
-
 void AMagicWorldCharacter::Turn(float Value) { AddControllerYawInput(Value); }
 void AMagicWorldCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 void AMagicWorldCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
 void AMagicWorldCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
-
-void AMagicWorldCharacter::StartLightAttack()
-{
-    if (Combat) Combat->PerformLightAttack();
-}
-
-void AMagicWorldCharacter::StartHeavyAttack()
-{
-    if (Combat) Combat->PerformHeavyAttack();
-}
-
-void AMagicWorldCharacter::StartBlock()
-{
-    if (Attributes) Attributes->SetBlocking(true);
-}
-
-void AMagicWorldCharacter::StopBlock()
-{
-    if (Attributes) Attributes->SetBlocking(false);
-}
+void AMagicWorldCharacter::StartLightAttack() { if (Combat) Combat->PerformLightAttack(); }
+void AMagicWorldCharacter::StartHeavyAttack() { if (Combat) Combat->PerformHeavyAttack(); }
+void AMagicWorldCharacter::StartBlock() { if (Attributes) Attributes->SetBlocking(true); }
+void AMagicWorldCharacter::StopBlock() { if (Attributes) Attributes->SetBlocking(false); }
 
 void AMagicWorldCharacter::Dodge()
 {
     if (!Attributes || bDodgeOnCooldown || !Attributes->SpendStamina(DodgeStaminaCost)) return;
-
     FVector DodgeDirection = GetLastMovementInputVector().GetSafeNormal2D();
     if (DodgeDirection.IsNearlyZero()) DodgeDirection = GetActorForwardVector().GetSafeNormal2D();
-
     LaunchCharacter(DodgeDirection * DodgeStrength + FVector(0.0f, 0.0f, 80.0f), true, false);
     bDodgeOnCooldown = true;
     GetWorldTimerManager().SetTimer(
         DodgeCooldownTimer, this, &AMagicWorldCharacter::FinishDodgeCooldown,
         FMath::Max(0.1f, DodgeCooldown), false);
 }
-
-void AMagicWorldCharacter::FinishDodgeCooldown()
-{
-    bDodgeOnCooldown = false;
-}
+void AMagicWorldCharacter::FinishDodgeCooldown() { bDodgeOnCooldown = false; }
 
 void AMagicWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
     check(PlayerInputComponent);
-
     PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &AMagicWorldCharacter::MoveForward);
     PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AMagicWorldCharacter::MoveRight);
     PlayerInputComponent->BindAxis(TEXT("Turn"), this, &AMagicWorldCharacter::Turn);
