@@ -28,6 +28,7 @@ void AMagicWorldEnemyCharacter::BeginPlay()
 void AMagicWorldEnemyCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
     GetWorldTimerManager().ClearTimer(ThinkTimer);
+    GetWorldTimerManager().ClearTimer(AttackTimer);
     Super::EndPlay(EndPlayReason);
 }
 
