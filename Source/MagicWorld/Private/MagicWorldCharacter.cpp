@@ -14,6 +14,7 @@ AMagicWorldCharacter::AMagicWorldCharacter()
     Combat = CreateDefaultSubobject<UMagicWorldCombatComponent>(TEXT("Combat"));
     Survival = CreateDefaultSubobject<UMagicWorldSurvivalComponent>(TEXT("Survival"));
     Crafting = CreateDefaultSubobject<UMagicWorldCraftingComponent>(TEXT("Crafting"));
+    Equipment = CreateDefaultSubobject<UMagicWorldEquipmentComponent>(TEXT("Equipment"));
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
