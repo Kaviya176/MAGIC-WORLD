@@ -5,6 +5,7 @@
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "MagicWorldAttributeComponent.h"
+#include "MagicWorldEquipmentComponent.h"
 #include "TimerManager.h"
 
 UMagicWorldCombatComponent::UMagicWorldCombatComponent()
@@ -56,7 +57,10 @@ bool UMagicWorldCombatComponent::PerformAttack(bool bHeavyAttack)
         }
     }
 
-    ApplyAttackHit(bHeavyAttack ? HeavyAttackDamage : LightAttackDamage);
+    const UMagicWorldEquipmentComponent* Equipment =
+        Character->FindComponentByClass<UMagicWorldEquipmentComponent>();
+    const float EquipmentDamageBonus = Equipment ? Equipment->GetTotalAttackBonus() : 0.0f;
+    ApplyAttackHit((bHeavyAttack ? HeavyAttackDamage : LightAttackDamage) + EquipmentDamageBonus);
     return true;
 }
 
