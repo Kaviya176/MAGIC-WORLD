@@ -3,6 +3,8 @@
 AMagicWorldCharacter::AMagicWorldCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
+    Attributes = CreateDefaultSubobject<UMagicWorldAttributeComponent>(TEXT("Attributes"));
+    Inventory = CreateDefaultSubobject<UMagicWorldInventoryComponent>(TEXT("Inventory"));
 }
 
 void AMagicWorldCharacter::BeginPlay()
