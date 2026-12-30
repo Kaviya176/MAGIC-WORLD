@@ -43,7 +43,30 @@ void AMagicWorldCharacter::BeginPlay()
     Super::BeginPlay();
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
 }
-void AMagicWorldCharacter::Tick(float DeltaTime) { Super::Tick(DeltaTime); }
+void AMagicWorldCharacter::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+    if (!Attributes || DeltaTime <= 0.0f) return;
+
+    StaminaUpdateAccumulator += DeltaTime;
+    if (StaminaUpdateAccumulator < FMath::Max(0.01f, StaminaUpdateInterval)) return;
+
+    const float Elapsed = StaminaUpdateAccumulator;
+    StaminaUpdateAccumulator = 0.0f;
+
+    if (bIsSprinting)
+    {
+        if (!Attributes->SpendStamina(SprintStaminaDrainPerSecond * Elapsed) ||
+            Attributes->Stamina <= KINDA_SMALL_NUMBER)
+        {
+            StopSprint();
+        }
+    }
+    else if (!Attributes->bBlocking && Attributes->Stamina < Attributes->MaxStamina)
+    {
+        Attributes->RestoreStamina(StaminaRegenerationPerSecond * Elapsed);
+    }
+}
 
 void AMagicWorldCharacter::MoveForward(float Value)
 {
@@ -63,8 +86,17 @@ void AMagicWorldCharacter::MoveRight(float Value)
 }
 void AMagicWorldCharacter::Turn(float Value) { AddControllerYawInput(Value); }
 void AMagicWorldCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
-void AMagicWorldCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
-void AMagicWorldCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
+void AMagicWorldCharacter::StartSprint()
+{
+    if (!Attributes || Attributes->Stamina <= KINDA_SMALL_NUMBER) return;
+    bIsSprinting = true;
+    GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+}
+void AMagicWorldCharacter::StopSprint()
+{
+    bIsSprinting = false;
+    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+}
 void AMagicWorldCharacter::StartLightAttack() { if (Combat) Combat->PerformLightAttack(); }
 void AMagicWorldCharacter::StartHeavyAttack() { if (Combat) Combat->PerformHeavyAttack(); }
 void AMagicWorldCharacter::StartBlock() { if (Attributes) Attributes->SetBlocking(true); }
@@ -73,6 +105,7 @@ void AMagicWorldCharacter::StopBlock() { if (Attributes) Attributes->SetBlocking
 void AMagicWorldCharacter::Dodge()
 {
     if (!Attributes || bDodgeOnCooldown || !Attributes->SpendStamina(DodgeStaminaCost)) return;
+    if (bIsSprinting) StopSprint();
     FVector DodgeDirection = GetLastMovementInputVector().GetSafeNormal2D();
     if (DodgeDirection.IsNearlyZero()) DodgeDirection = GetActorForwardVector().GetSafeNormal2D();
     LaunchCharacter(DodgeDirection * DodgeStrength + FVector(0.0f, 0.0f, 80.0f), true, false);
