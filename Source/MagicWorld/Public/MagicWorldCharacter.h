@@ -6,6 +6,9 @@
 #include "MagicWorldInventoryComponent.h"
 #include "MagicWorldCharacter.generated.h"
 
+class UCameraComponent;
+class USpringArmComponent;
+
 UCLASS()
 class MAGICWORLD_API AMagicWorldCharacter : public ACharacter
 {
@@ -20,8 +23,27 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Components")
     TObjectPtr<UMagicWorldInventoryComponent> Inventory;
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Camera")
+    TObjectPtr<USpringArmComponent> CameraBoom;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="MAGIC WORLD|Camera")
+    TObjectPtr<UCameraComponent> FollowCamera;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="MAGIC WORLD|Movement")
+    float WalkSpeed = 300.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="MAGIC WORLD|Movement")
+    float SprintSpeed = 600.0f;
+
 protected:
     virtual void BeginPlay() override;
+
+    void MoveForward(float Value);
+    void MoveRight(float Value);
+    void Turn(float Value);
+    void LookUp(float Value);
+    void StartSprint();
+    void StopSprint();
 
 public:
     virtual void Tick(float DeltaTime) override;
