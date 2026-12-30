@@ -3,6 +3,7 @@
 #include "AIController.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "Navigation/PathFollowingComponent.h"
 #include "MagicWorldAttributeComponent.h"
 #include "TimerManager.h"
 
