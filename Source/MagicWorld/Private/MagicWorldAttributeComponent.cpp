@@ -1,4 +1,5 @@
 #include "MagicWorldAttributeComponent.h"
+#include "MagicWorldEquipmentComponent.h"
 
 UMagicWorldAttributeComponent::UMagicWorldAttributeComponent()
 {
@@ -8,7 +9,11 @@ UMagicWorldAttributeComponent::UMagicWorldAttributeComponent()
 void UMagicWorldAttributeComponent::ApplyDamage(float Amount)
 {
     if (Amount <= 0.f || Health <= 0.f) return;
-    const float AppliedDamage = bBlocking ? Amount * FMath::Clamp(BlockDamageMultiplier, 0.f, 1.f) : Amount;
+    const UMagicWorldEquipmentComponent* Equipment =
+        GetOwner() ? GetOwner()->FindComponentByClass<UMagicWorldEquipmentComponent>() : nullptr;
+    const float DefenseBonus = Equipment ? Equipment->GetTotalDefenseBonus() : 0.0f;
+    const float AfterArmor = FMath::Max(Amount - FMath::Min(DefenseBonus, Amount * 0.8f), 0.0f);
+    const float AppliedDamage = bBlocking ? AfterArmor * FMath::Clamp(BlockDamageMultiplier, 0.f, 1.f) : AfterArmor;
     Health = FMath::Clamp(Health - AppliedDamage, 0.f, MaxHealth);
     OnAttributesChanged.Broadcast();
 }
