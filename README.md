@@ -14,6 +14,8 @@ Development is happening on `ue5-foundation`. The `main` branch is kept separate
 - Character attributes: health, mana and stamina.
 - Blocking state with configurable incoming-damage reduction.
 - Inventory component with item stack add/remove/count operations.
+- Equipment component with weapon, off-hand, armor and accessory slots; equipping consumes an inventory item, replacing equipment returns the previous item, and unequipping returns it to inventory.
+- Equipment stat-bonus aggregation for health, mana, stamina, attack and defense, exposed to Blueprint/C++ for later combat and attribute integration.
 - Crafting component that validates ingredient quantities and creates output items through the inventory component.
 - Melee combat component with light/heavy attacks, stamina costs, cooldowns and forward sphere-overlap hit detection.
 - Optional attack montage properties and an attack-started event for future Animation Blueprint integration.
@@ -40,6 +42,7 @@ Development is happening on `ue5-foundation`. The `main` branch is kept separate
 - Enemy instances need a Nav Mesh Bounds Volume to chase using navigation. Enemy skeletal mesh, animations and placement/spawning still need to be authored in the Unreal Editor.
 - Attack montage properties are empty by default. Real attack, block and dodge animations require imported animation assets and assignment in a Blueprint/Animation Blueprint.
 - Crafting is callable from C++/Blueprint using ingredient item IDs and quantities. Recipe definitions, a crafting UI, gathering and item-use integration are not yet connected.
+- Equipment is callable from C++/Blueprint. Item definitions and UI are not yet authored, and aggregated equipment bonuses are not yet applied automatically to combat or maximum attributes.
 - Food and water items can call the survival component's `ConsumeFood` and `DrinkWater` functions.
 - The forest layout still uses basic primitive meshes as placeholders, not finished foliage, terrain materials, water, lighting or final environment art.
 
