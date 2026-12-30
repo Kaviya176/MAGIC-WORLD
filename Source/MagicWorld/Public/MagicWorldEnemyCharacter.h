@@ -38,6 +38,7 @@ protected:
 
 private:
     FTimerHandle ThinkTimer;
+    FTimerHandle AttackTimer;
     bool bCanAttack = true;
 
     void UpdateEnemyAI();
