@@ -88,7 +88,7 @@ void AMagicWorldCharacter::Turn(float Value) { AddControllerYawInput(Value); }
 void AMagicWorldCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 void AMagicWorldCharacter::StartSprint()
 {
-    if (!Attributes || Attributes->Stamina <= KINDA_SMALL_NUMBER) return;
+    if (!Attributes || Attributes->bBlocking || Attributes->Stamina <= KINDA_SMALL_NUMBER) return;
     bIsSprinting = true;
     GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
 }
@@ -99,7 +99,11 @@ void AMagicWorldCharacter::StopSprint()
 }
 void AMagicWorldCharacter::StartLightAttack() { if (Combat) Combat->PerformLightAttack(); }
 void AMagicWorldCharacter::StartHeavyAttack() { if (Combat) Combat->PerformHeavyAttack(); }
-void AMagicWorldCharacter::StartBlock() { if (Attributes) Attributes->SetBlocking(true); }
+void AMagicWorldCharacter::StartBlock()
+{
+    if (bIsSprinting) StopSprint();
+    if (Attributes) Attributes->SetBlocking(true);
+}
 void AMagicWorldCharacter::StopBlock() { if (Attributes) Attributes->SetBlocking(false); }
 
 void AMagicWorldCharacter::Dodge()
