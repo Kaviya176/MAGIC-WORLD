@@ -32,6 +32,12 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Attributes")
     float Stamina = 100.f;
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Attributes|Defense")
+    bool bBlocking = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Attributes|Defense", meta=(ClampMin="0.0", ClampMax="1.0"))
+    float BlockDamageMultiplier = 0.25f;
+
     UPROPERTY(BlueprintAssignable, Category="Attributes")
     FMagicWorldAttributeChanged OnAttributesChanged;
 
@@ -49,6 +55,9 @@ public:
 
     UFUNCTION(BlueprintCallable, Category="Attributes")
     void RestoreStamina(float Amount);
+
+    UFUNCTION(BlueprintCallable, Category="Attributes|Defense")
+    void SetBlocking(bool bNewBlocking);
 
     UFUNCTION(BlueprintPure, Category="Attributes")
     bool IsAlive() const { return Health > 0.f; }
