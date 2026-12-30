@@ -11,4 +11,6 @@ class MAGICWORLD_API AMagicWorldGameMode : public AGameModeBase
 
 public:
     AMagicWorldGameMode();
+
+    virtual void StartPlay() override;
 };
