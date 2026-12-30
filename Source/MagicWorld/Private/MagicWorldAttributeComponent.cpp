@@ -8,7 +8,8 @@ UMagicWorldAttributeComponent::UMagicWorldAttributeComponent()
 void UMagicWorldAttributeComponent::ApplyDamage(float Amount)
 {
     if (Amount <= 0.f || Health <= 0.f) return;
-    Health = FMath::Clamp(Health - Amount, 0.f, MaxHealth);
+    const float AppliedDamage = bBlocking ? Amount * FMath::Clamp(BlockDamageMultiplier, 0.f, 1.f) : Amount;
+    Health = FMath::Clamp(Health - AppliedDamage, 0.f, MaxHealth);
     OnAttributesChanged.Broadcast();
 }
 
@@ -39,5 +40,12 @@ void UMagicWorldAttributeComponent::RestoreStamina(float Amount)
 {
     if (Amount <= 0.f) return;
     Stamina = FMath::Clamp(Stamina + Amount, 0.f, MaxStamina);
+    OnAttributesChanged.Broadcast();
+}
+
+void UMagicWorldAttributeComponent::SetBlocking(bool bNewBlocking)
+{
+    if (bBlocking == bNewBlocking) return;
+    bBlocking = bNewBlocking;
     OnAttributesChanged.Broadcast();
 }
