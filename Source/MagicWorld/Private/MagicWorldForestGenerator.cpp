@@ -23,7 +23,7 @@ AMagicWorldForestGenerator::AMagicWorldForestGenerator()
     {
         Ground->SetStaticMesh(CubeMesh.Object);
     }
-    Ground->SetRelativeLocation(FVector(0.0f, 0.0f, -105.0f));
+    Ground->SetRelativeLocation(FVector(0.0f, 0.0f, -150.0f));
     Ground->SetRelativeScale3D(FVector(125.0f, 125.0f, 1.0f));
     Ground->SetCollisionProfileName(TEXT("BlockAll"));
 
