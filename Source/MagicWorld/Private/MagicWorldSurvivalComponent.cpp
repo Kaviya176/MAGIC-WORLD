@@ -11,8 +11,11 @@ UMagicWorldSurvivalComponent::UMagicWorldSurvivalComponent()
 void UMagicWorldSurvivalComponent::BeginPlay()
 {
     Super::BeginPlay();
-    GetWorld()->GetTimerManager().SetTimer(
-        SurvivalTimer, this, &UMagicWorldSurvivalComponent::UpdateSurvival, 1.0f, true);
+    if (GetWorld())
+    {
+        GetWorld()->GetTimerManager().SetTimer(
+            SurvivalTimer, this, &UMagicWorldSurvivalComponent::UpdateSurvival, 1.0f, true);
+    }
 }
 
 void UMagicWorldSurvivalComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
