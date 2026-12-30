@@ -47,6 +47,13 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Dodge")
     float DodgeCooldown = 0.8f;
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Stamina", meta=(ClampMin="0.0"))
+    float SprintStaminaDrainPerSecond = 14.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Stamina", meta=(ClampMin="0.0"))
+    float StaminaRegenerationPerSecond = 18.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="MAGIC WORLD|Movement|Stamina", meta=(ClampMin="0.01"))
+    float StaminaUpdateInterval = 0.25f;
+
 protected:
     virtual void BeginPlay() override;
     void MoveForward(float Value);
@@ -62,6 +69,8 @@ protected:
     void Dodge();
 
     bool bDodgeOnCooldown = false;
+    bool bIsSprinting = false;
+    float StaminaUpdateAccumulator = 0.0f;
     FTimerHandle DodgeCooldownTimer;
     void FinishDodgeCooldown();
 
