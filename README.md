@@ -15,7 +15,7 @@ Development is happening on `ue5-foundation`. The `main` branch is kept separate
 - Blocking state with configurable incoming-damage reduction.
 - Inventory component with item stack add/remove/count operations.
 - Equipment component with weapon, off-hand, armor and accessory slots; equipping consumes an inventory item, replacing equipment returns the previous item, and unequipping returns it to inventory.
-- Equipment stat-bonus aggregation for health, mana, stamina, attack and defense, exposed to Blueprint/C++ for later combat and attribute integration.
+- Equipment stat-bonus aggregation for health, mana, stamina, attack and defense. Attack bonuses now increase melee damage, while defense bonuses reduce incoming damage (capped at 80% reduction from armor alone). Health, mana and stamina bonuses are exposed but are not yet automatically applied to maximum attributes.
 - Crafting component that validates ingredient quantities and creates output items through the inventory component.
 - Melee combat component with light/heavy attacks, stamina costs, cooldowns and forward sphere-overlap hit detection.
 - Optional attack montage properties and an attack-started event for future Animation Blueprint integration.
