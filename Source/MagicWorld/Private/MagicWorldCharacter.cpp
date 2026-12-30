@@ -6,6 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/InputComponent.h"
+#include "TimerManager.h"
 
 AMagicWorldCharacter::AMagicWorldCharacter()
 {
@@ -90,24 +91,52 @@ void AMagicWorldCharacter::StopSprint()
 
 void AMagicWorldCharacter::StartLightAttack()
 {
-    if (Combat)
-    {
-        Combat->PerformLightAttack();
-    }
+    if (Combat) Combat->PerformLightAttack();
 }
 
 void AMagicWorldCharacter::StartHeavyAttack()
 {
-    if (Combat)
+    if (Combat) Combat->PerformHeavyAttack();
+}
+
+void AMagicWorldCharacter::StartBlock()
+{
+    if (Attributes) Attributes->SetBlocking(true);
+}
+
+void AMagicWorldCharacter::StopBlock()
+{
+    if (Attributes) Attributes->SetBlocking(false);
+}
+
+void AMagicWorldCharacter::Dodge()
+{
+    if (!Attributes || bDodgeOnCooldown || !Attributes->SpendStamina(DodgeStaminaCost))
     {
-        Combat->PerformHeavyAttack();
+        return;
     }
+
+    FVector DodgeDirection = GetLastMovementInputVector().GetSafeNormal2D();
+    if (DodgeDirection.IsNearlyZero())
+    {
+        DodgeDirection = GetActorForwardVector().GetSafeNormal2D();
+    }
+
+    LaunchCharacter(DodgeDirection * DodgeStrength + FVector(0.0f, 0.0f, 80.0f), true, false);
+    bDodgeOnCooldown = true;
+    GetWorldTimerManager().SetTimer(
+        DodgeCooldownTimer, this, &AMagicWorldCharacter::FinishDodgeCooldown,
+        FMath::Max(0.1f, DodgeCooldown), false);
+}
+
+void AMagicWorldCharacter::FinishDodgeCooldown()
+{
+    bDodgeOnCooldown = false;
 }
 
 void AMagicWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
-
     check(PlayerInputComponent);
 
     PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &AMagicWorldCharacter::MoveForward);
@@ -121,4 +150,7 @@ void AMagicWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Released, this, &AMagicWorldCharacter::StopSprint);
     PlayerInputComponent->BindAction(TEXT("LightAttack"), IE_Pressed, this, &AMagicWorldCharacter::StartLightAttack);
     PlayerInputComponent->BindAction(TEXT("HeavyAttack"), IE_Pressed, this, &AMagicWorldCharacter::StartHeavyAttack);
+    PlayerInputComponent->BindAction(TEXT("Block"), IE_Pressed, this, &AMagicWorldCharacter::StartBlock);
+    PlayerInputComponent->BindAction(TEXT("Block"), IE_Released, this, &AMagicWorldCharacter::StopBlock);
+    PlayerInputComponent->BindAction(TEXT("Dodge"), IE_Pressed, this, &AMagicWorldCharacter::Dodge);
 }
