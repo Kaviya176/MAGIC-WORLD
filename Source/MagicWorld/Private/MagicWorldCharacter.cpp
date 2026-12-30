@@ -11,10 +11,10 @@
 AMagicWorldCharacter::AMagicWorldCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
-
     Attributes = CreateDefaultSubobject<UMagicWorldAttributeComponent>(TEXT("Attributes"));
     Inventory = CreateDefaultSubobject<UMagicWorldInventoryComponent>(TEXT("Inventory"));
     Combat = CreateDefaultSubobject<UMagicWorldCombatComponent>(TEXT("Combat"));
+    Survival = CreateDefaultSubobject<UMagicWorldSurvivalComponent>(TEXT("Survival"));
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -31,7 +31,6 @@ AMagicWorldCharacter::AMagicWorldCharacter()
     bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = false;
     bUseControllerRotationRoll = false;
-
     GetCharacterMovement()->bOrientRotationToMovement = true;
     GetCharacterMovement()->RotationRate = FRotator(0.0f, 540.0f, 0.0f);
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
@@ -69,25 +68,10 @@ void AMagicWorldCharacter::MoveRight(float Value)
     }
 }
 
-void AMagicWorldCharacter::Turn(float Value)
-{
-    AddControllerYawInput(Value);
-}
-
-void AMagicWorldCharacter::LookUp(float Value)
-{
-    AddControllerPitchInput(Value);
-}
-
-void AMagicWorldCharacter::StartSprint()
-{
-    GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
-}
-
-void AMagicWorldCharacter::StopSprint()
-{
-    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
-}
+void AMagicWorldCharacter::Turn(float Value) { AddControllerYawInput(Value); }
+void AMagicWorldCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
+void AMagicWorldCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
+void AMagicWorldCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
 
 void AMagicWorldCharacter::StartLightAttack()
 {
@@ -111,16 +95,10 @@ void AMagicWorldCharacter::StopBlock()
 
 void AMagicWorldCharacter::Dodge()
 {
-    if (!Attributes || bDodgeOnCooldown || !Attributes->SpendStamina(DodgeStaminaCost))
-    {
-        return;
-    }
+    if (!Attributes || bDodgeOnCooldown || !Attributes->SpendStamina(DodgeStaminaCost)) return;
 
     FVector DodgeDirection = GetLastMovementInputVector().GetSafeNormal2D();
-    if (DodgeDirection.IsNearlyZero())
-    {
-        DodgeDirection = GetActorForwardVector().GetSafeNormal2D();
-    }
+    if (DodgeDirection.IsNearlyZero()) DodgeDirection = GetActorForwardVector().GetSafeNormal2D();
 
     LaunchCharacter(DodgeDirection * DodgeStrength + FVector(0.0f, 0.0f, 80.0f), true, false);
     bDodgeOnCooldown = true;
@@ -143,7 +121,6 @@ void AMagicWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
     PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AMagicWorldCharacter::MoveRight);
     PlayerInputComponent->BindAxis(TEXT("Turn"), this, &AMagicWorldCharacter::Turn);
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &AMagicWorldCharacter::LookUp);
-
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &ACharacter::Jump);
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &ACharacter::StopJumping);
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Pressed, this, &AMagicWorldCharacter::StartSprint);
